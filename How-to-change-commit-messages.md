@@ -1,5 +1,3 @@
-# How-to change commit messages
-
 Before you do this it's better to clone the branch with `--single-branch` option.
 
     $ git clone -b {branch} --single-branch https://github.com/MyCoRe-Org/mycore.git {new-location}
