@@ -1,3 +1,7 @@
+Please note:
+**Never, *EVER* use `git push --force` on a LTS or the master branch!**
+
+
 Before you do this it's better to clone the branch with `--single-branch` option.
 
     $ git clone -b {branch} --single-branch https://github.com/MyCoRe-Org/mycore.git {new-location}
