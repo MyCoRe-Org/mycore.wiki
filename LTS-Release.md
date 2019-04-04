@@ -1,3 +1,47 @@
+## Prequisites
+### Signing Artifacts with GPG
+You first need to [generate a GPG Key](https://blog.sonatype.com/2010/01/how-to-generate-pgp-signatures-with-maven/) and store it in your .m2/settings.xml.
+```
+  <profiles>
+    <profile>
+      <id>gpg</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <properties>
+        <gpg.executable>gpg2</gpg.executable>
+        <gpg.passphrase>yourPassPhrase</gpg.passphrase>
+        <gpg.keyname>yourGPGKeyName</gpg.keyname>
+      </properties>
+    </profile>
+  </profiles>
+```
+### MyCoRe-Server & OSSRH Credentials
+You need to store your Server credentials to the .m2/settings.xml.
+```
+  <servers>
+    <server>
+      <id>ossrh</id>
+      <username>your_ossrh_user_name</username>
+      <password>your_ossrh_password</password>
+    </server>
+    <server>
+      <id>MyCoRe HQ</id>
+      <username>your_server.mycore.de_username</username>
+      <password>your_server.mycore.de_password</password>
+      <configuration>
+        <!- do not skip this, because the build will stuck -->
+        <strictHostKeyChecking>no</strictHostKeyChecking>
+      </configuration>
+    </server>
+  </servers>
+```
+### Increase default build memory
+I had to increase the build memory, otherwise i got out of memory error.
+```
+export MAVEN_OPTS="-Xms2048m -Xmx4096m"
+``` 
+
 ## Before making a release of e.g. `2017.06.0`:
 
     mvn release:branch -DbranchName=2017.06.0.x
