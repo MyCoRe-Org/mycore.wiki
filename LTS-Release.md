@@ -1,4 +1,7 @@
 ## Prequisites
+### Merging before release
+Before you make a release you should [merge all changes to the master](https://github.com/MyCoRe-Org/mycore/wiki/How-to-merge-into-master).
+
 ### Signing Artifacts with GPG
 You first need to [generate a GPG Key](https://blog.sonatype.com/2010/01/how-to-generate-pgp-signatures-with-maven/) and store it in your .m2/settings.xml.
 ```
@@ -75,5 +78,10 @@ This steps prepares the release announcement. Check the mail body:
 You can modify `src/changes/announcement.vm` and change the code name if you forgot it earlier and repeat the steps above, but if all looks ok, send it:
 
     mvn -Prelease-profile changes:announcement-mail
- 
+
+## Merge after the release
+If you finished the release the only difference which can be merged to the master is the release commit. The release commit contains changes to the pom.xml which should not get applied to the master, so the argument `-X ours` should be appended to the merge command:
+
+`git checkout 2018.06.0.x; git pull; git checkout master; git pull; git merge --log=1000 --no-commit -X ours 2018.06.0.x` 
+
 That's all!
