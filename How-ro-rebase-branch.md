@@ -1,6 +1,6 @@
 ```
 git checkout issues/MCR-xxxx_my_branch_for_rebase
-git rebase -i master
+git rebase -i main
 
 zeigt commits im Editor an -> bestätigen
 zeigt Konflikte an -> müssen händisch korrigiert werden
