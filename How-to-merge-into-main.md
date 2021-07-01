@@ -1,4 +1,4 @@
-Hinweise zum Mergen vom LTS in den Master:
+Hinweise zum Mergen vom LTS in den Main:
 
 * git checkout 2020.06.x; git pull; git checkout main; git pull; git merge --log=1000 --no-commit 2020.06.x
 * anschließend mycore bauen mit "CI=true mvn clean install"
