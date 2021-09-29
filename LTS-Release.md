@@ -39,6 +39,29 @@ You need to store your Server credentials to the .m2/settings.xml.
     </server>
   </servers>
 ```
+### Changes Plugin Configuration
+You need to Configure the Changes Plugin in the .m2/settings.xml.
+```
+  <profile>
+    <id>mail</id>
+    <activation>
+      <activeByDefault>true</activeByDefault>
+    </activation>
+    <properties>
+      <changes.smtpHost>smtp.uni-jena.de</changes.smtpHost>
+      <changes.mailSender.name>Sebastian Hofmann</changes.mailSender.name>
+      <changes.mailSender.email>hofmann.s@uni-jena.de</changes.mailSender.email>
+      <changes.startTls>true</changes.startTls>
+      <changes.username>email_user</changes.username>
+      <changes.password>email_password</changes.password>
+      <changes.templateEncoding>UTF-8</changes.templateEncoding>
+      <changes.webUser>jira_email</changes.webUser>
+      <changes.webPassword>jira_token</changes.webPassword>
+    </properties>
+  </profile>
+```
+
+You can generate the token [here](https://id.atlassian.com/manage-profile/security/api-tokens)
 ### Increase default build memory
 I had to increase the build memory, otherwise i got out of memory error.
 ```
