@@ -55,8 +55,8 @@ You need to Configure the Changes Plugin in the .m2/settings.xml.
       <changes.username>email_user</changes.username>
       <changes.password>email_password</changes.password>
       <changes.templateEncoding>UTF-8</changes.templateEncoding>
-      <changes.webUser>jira_email</changes.webUser>
-      <changes.webPassword>jira_token</changes.webPassword>
+      <jira.webUser>jira_email</jira.webUser>
+      <jira.webPassword>jira_token</jira.webPassword>
     </properties>
   </profile>
 ```
