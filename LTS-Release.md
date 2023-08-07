@@ -65,7 +65,7 @@ You can generate the token [here](https://id.atlassian.com/manage-profile/securi
 
 ## Before making a release of e.g. `2023.06.0`:
 
-    mvn release:branch -DbranchName=2023.06.x
+    mvn release:branch -DbranchName="2023.06.x"
 
 You will be asked for a new SNAPSHOT version of the current (main) branch: `2013.08-SNAPSHOT`
 After that you can push the changes of `main` and `2023.06.x` to GitHub if you ar satisfied with the changes. You can also still modify the commits with `git commit --amend`and change properties of the main `pom.xml` but do that before the push.
